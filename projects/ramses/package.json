@@ -1,6 +1,6 @@
 {
-  "name": "@mars/ramses",
-  "version": "0.0.1",
+  "name": "@ramses/core",
+  "version": "0.1.0",
   "type": "module",
   "peerDependencies": {
     "@angular/aria": "^22.2.0",

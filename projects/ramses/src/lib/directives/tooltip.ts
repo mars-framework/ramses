@@ -94,7 +94,7 @@ export class Tooltip implements OnDestroy {
     const overlayElement: HTMLElement = this.overlayRef?.overlayElement ?? new HTMLElement();
     //this.overlayRef?.addPanelClass('close-tooltip');
     //overlayElement.classList.remove('visible');
-    overlayElement.classList.add('close-tooltip');
+    overlayElement.classList.add('m-close-tooltip');
     this.hideTimeout = setTimeout(() => this.overlayRef?.detach(), 150);
   }
 
