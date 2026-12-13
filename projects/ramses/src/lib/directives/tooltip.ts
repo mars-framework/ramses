@@ -1,9 +1,19 @@
-import { Directive, ElementRef, HostListener, inject, input, OnDestroy } from '@angular/core';
+import {
+  Directive,
+  ElementRef,
+  HostListener,
+  inject,
+  input,
+  OnDestroy,
+  TemplateRef,
+  ViewContainerRef
+} from '@angular/core';
 import { Overlay, OverlayRef, ConnectedPosition } from '@angular/cdk/overlay';
-import { ComponentPortal } from '@angular/cdk/portal';
+import { ComponentPortal, TemplatePortal } from '@angular/cdk/portal';
 import { Tooltip as Bubble } from '../components/tooltip/tooltip';
 
-type TooltipPosition = 'top' | 'bottom' | 'left' | 'right' | 'auto';
+type TTooltipPosition = 'top' | 'bottom' | 'left' | 'right' | 'auto';
+type TTooltipContent = string | TemplateRef<any>;
 
 @Directive({
   selector: '[mTooltip]',
@@ -11,9 +21,10 @@ type TooltipPosition = 'top' | 'bottom' | 'left' | 'right' | 'auto';
 export class Tooltip implements OnDestroy {
   private readonly overlay: Overlay = inject(Overlay);
   private readonly elementRef: ElementRef = inject(ElementRef<HTMLElement>);
+  private readonly viewContainerRef: ViewContainerRef = inject(ViewContainerRef);
 
-  mTooltip = input.required<string>();
-  mTooltipPosition = input<TooltipPosition>('auto');
+  mTooltip = input.required<TTooltipContent>();
+  mTooltipPosition = input<TTooltipPosition>('auto');
 
   private overlayRef: OverlayRef | null = null;
   private hideTimeout: ReturnType<typeof setTimeout> | null = null;
@@ -74,6 +85,9 @@ export class Tooltip implements OnDestroy {
   private attachTooltip(): void {
     if (this.overlayRef?.hasAttached()) return;
 
+    const content = this.mTooltip();
+    if (!content) return;
+
     const positionStrategy = this.overlay
       .position()
       .flexibleConnectedTo(this.elementRef)
@@ -83,15 +97,29 @@ export class Tooltip implements OnDestroy {
     this.overlayRef = this.overlay.create({
       positionStrategy,
       scrollStrategy: this.overlay.scrollStrategies.reposition(),
+      panelClass: "m-tooltip-panel",
     });
 
-    const portal = new ComponentPortal(Bubble);
-    const componentRef = this.overlayRef.attach(portal);
-    componentRef.setInput('message', this.mTooltip());
+    if (typeof content === 'string') {
+      const portal = new ComponentPortal(Bubble);
+      const componentRef = this.overlayRef.attach(portal);
+      componentRef.setInput('message', content);
+    } else {
+      const portal = new TemplatePortal(content, this.viewContainerRef);
+      this.overlayRef.attach(portal);
+    }
+
+    const pane: HTMLElement = this.overlayRef.overlayElement;
+    pane.getBoundingClientRect();
+    requestAnimationFrame(() => {
+      pane.classList.add('m-visible');
+    });
   }
 
   private detachTooltip(): void {
     const overlayElement: HTMLElement = this.overlayRef?.overlayElement ?? new HTMLElement();
+    //overlayElement.classList.remove('m-visible');
+    //overlayElement.classList.add('m-hidden');
     //this.overlayRef?.addPanelClass('close-tooltip');
     //overlayElement.classList.remove('visible');
     overlayElement.classList.add('m-close-tooltip');
@@ -105,7 +133,7 @@ export class Tooltip implements OnDestroy {
       return this.allPositions;
     }
 
-    const map: Record<Exclude<TooltipPosition, 'auto'>, ConnectedPosition> = {
+    const map: Record<Exclude<TTooltipPosition, 'auto'>, ConnectedPosition> = {
       top: this.allPositions[0],
       bottom: this.allPositions[1],
       right: this.allPositions[2],

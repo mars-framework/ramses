@@ -10,7 +10,7 @@
     "ramses": {
       "projectType": "library",
       "root": "projects/ramses",
-      "sourceRoot": "projects/ramses/src",
+      "sourceRoot": "projects/ramses",
       "schematics": {
         "@schematics/angular:component": {
           "style": "scss",
@@ -41,16 +41,20 @@
       "prefix": "m",
       "architect": {
         "build": {
-          "builder": "@angular/build:ng-packagr",
+          "builder": "@angular/build:library",
           "configurations": {
             "production": {
               "tsConfig": "projects/ramses/tsconfig.lib.prod.json"
             },
             "development": {
-              "tsConfig": "projects/ramses/tsconfig.lib.json"
+              "compilationMode": "full"
             }
           },
-          "defaultConfiguration": "production"
+          "defaultConfiguration": "production",
+          "options": {
+            "tsConfig": "projects/ramses/tsconfig.lib.json",
+            "outputPath": "dist/ramses"
+          }
         }
       }
     }
