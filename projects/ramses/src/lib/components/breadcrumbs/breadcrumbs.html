@@ -1,0 +1,21 @@
+<nav class="m-row m-gap-xs">
+  @for (page of pages(); track page.code) {
+    @if ($last) {
+      <p class="m-row m-gap-xs">
+        <ng-container [ngTemplateOutlet]="pageTemplate" [ngTemplateOutletContext]="{page: page}" />
+      </p>
+    } @else {
+      <button class="m-link m-common-text" (click)="changePage.emit(page.code)">
+        <ng-container [ngTemplateOutlet]="pageTemplate" [ngTemplateOutletContext]="{page: page}" />
+      </button>
+      <i class="bi bi-chevron-right m-text-tertiary" aria-hidden="true"></i>
+    }
+  }
+</nav>
+
+<ng-template #pageTemplate let-page="page">
+  @if (page.icon) {
+    <i class="bi bi-{{page.icon}}"></i>
+  }
+  {{page.title}}
+</ng-template>
