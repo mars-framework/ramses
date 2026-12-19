@@ -15,7 +15,7 @@
 
 <ng-template #pageTemplate let-page="page">
   @if (page.icon) {
-    <i class="bi bi-{{page.icon}}"></i>
+    <i class="bi bi-{{page.icon}}" aria-hidden="true"></i>
   }
   {{page.title}}
 </ng-template>

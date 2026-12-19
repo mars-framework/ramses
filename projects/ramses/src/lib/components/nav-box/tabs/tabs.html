@@ -1,0 +1,31 @@
+<div
+  class="m-row m-gap-s"
+  role="tablist"
+  aria-orientation="horizontal"
+  [class.m-tab-list]="enableScrollBox()"
+>
+  @for (tab of options(); track tab.code) {
+    @let selected = tab.code === selectedOption();
+    <div
+      role="tab"
+      class="m-tab m-row m-gap-xs m-common-text"
+      [class.m-selected]="selected"
+      id="tab-{{$index}}"
+      [tabindex]="selected ? 0 : -1"
+      (click)="selectTab(tab)"
+      (keydown.enter)="selectTab(tab)"
+      (keydown.space)="selectTab(tab)"
+      (keydown.arrowLeft)="focusPrevious($index)"
+      (keydown.arrowRight)="focusNext($index)"
+      (keydown.home)="focusFirst()"
+      (keydown.end)="focusLast()"
+      [aria-selected]="selected"
+      [aria-disabled]="tab.disabled"
+    >
+      @if (tab.icon) {
+        <i class="bi bi-{{tab.icon}}" aria-hidden="true"></i>
+      }
+      {{tab.title}}
+    </div>
+  }
+</div>
