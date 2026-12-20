@@ -1,0 +1,31 @@
+<div
+  class="m-row m-gap-xs m-card m-segmented-control"
+  role="menubar"
+  aria-orientation="horizontal"
+>
+  @for (tab of options(); track tab.code) {
+    @let selected = tab.code === selectedOption();
+    <div
+      role="menuitemradio"
+      class="m-segmented-control-option m-row m-gap-xs m-common-text m-center"
+      [class.m-selected]="selected"
+      [class.m-grow]="grow()"
+      id="tab-{{$index}}"
+      [tabindex]="selected ? 0 : -1"
+      (click)="selectTab(tab)"
+      (keydown.enter)="selectTab(tab)"
+      (keydown.space)="selectTab(tab)"
+      (keydown.arrowLeft)="focusPrevious($index)"
+      (keydown.arrowRight)="focusNext($index)"
+      (keydown.home)="focusFirst()"
+      (keydown.end)="focusLast()"
+      [aria-checked]="selected"
+      [aria-disabled]="tab.disabled"
+    >
+      @if (tab.icon) {
+        <i class="bi bi-{{tab.icon}}" aria-hidden="true"></i>
+      }
+      {{tab.title}}
+    </div>
+  }
+</div>

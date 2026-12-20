@@ -1,5 +1,5 @@
 import { Component, input, model } from '@angular/core';
-import { IPage } from 'ramses';
+import { IPage } from '../../../types/interfaces';
 
 @Component({
   imports: [],
