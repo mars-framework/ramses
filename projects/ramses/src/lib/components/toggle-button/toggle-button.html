@@ -1,0 +1,29 @@
+<label
+  class="m-toggle m-row m-between {{textAlignment() == 'left' ? 'm-gap-xs' : 'm-gap-s'}}"
+  [class.m-disabled]="disabled()"
+>
+  @if (textAlignment() == 'left') {
+    <ng-container *ngTemplateOutlet="label" />
+  }
+  <input
+    type="checkbox"
+    class="m-toggle-checkbox"
+    [checked]="checked()"
+    (change)="checked.set(!checked())"
+    [disabled]="disabled()"
+    role="switch"
+    [aria-checked]="checked()"
+    aria-labelledby="toggle-label"
+    [aria-disabled]="disabled()"
+  >
+  <span class="m-toggle-slider" aria-hidden="true"></span>
+  @if (textAlignment() == 'right') {
+    <ng-container *ngTemplateOutlet="label" />
+  }
+</label>
+
+<ng-template #label>
+  <p [style.min-width]="textMinWidth()" id="toggle-label">
+    {{checked() ? activeText() : inactiveText()}}
+  </p>
+</ng-template>
