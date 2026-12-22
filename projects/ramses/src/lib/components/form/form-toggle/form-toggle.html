@@ -1,0 +1,27 @@
+<label class="m-toggle m-row m-between m-gap-s m-grow" [class.m-disabled]="disabled()">
+  <div class="m-column m-gap-xs">
+    <p class="m-heading m-xs" id="toggle-label">{{label()}}</p>
+    @if (description()) {
+      <p class="m-small-text m-text-secondary">{{description()}}</p>
+    }
+  </div>
+
+  <div class="m-row m-gap-xs">
+    <p [style.min-width]="textMinWidth()">
+      {{checked() ? activeText() : inactiveText()}}
+    </p>
+
+    <input
+      type="checkbox"
+      class="m-toggle-checkbox"
+      [checked]="checked()"
+      (change)="checked.set(!checked())"
+      [disabled]="disabled()"
+      role="switch"
+      [aria-checked]="checked()"
+      aria-labelledby="toggle-label"
+      [aria-disabled]="disabled()"
+    >
+    <span class="m-toggle-slider" aria-hidden="true"></span>
+  </div>
+</label>

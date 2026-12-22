@@ -1,6 +1,8 @@
 // Components
 export { Breadcrumbs } from './lib/components/breadcrumbs/breadcrumbs';
 export { ToggleButton } from './lib/components/toggle-button/toggle-button';
+// Form - components
+export { FormToggle } from './lib/components/form/form-toggle/form-toggle';
 // Nav box - components
 export { SegmentedControl } from './lib/components/nav-box/segmented-control/segmented-control';
 export { Tabs } from './lib/components/nav-box/tabs/tabs';
