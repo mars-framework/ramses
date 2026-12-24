@@ -1,0 +1,128 @@
+<div
+  #combobox="ngCombobox"
+  ngCombobox
+  [expanded]="popupExpanded()"
+  (expandedChange)="open()"
+  [preserveContent]="true"
+  [disabled]="disabled()"
+  class="m-row m-gap-s m-between m-select-comp"
+  (keydown.control.a)="selectAll()"
+  (keydown.control.delete)="clearSelection()"
+  [class.m-select]="buttonTheme() == 'select'"
+  [class.m-ghost-button]="buttonTheme() == 'ghost-button'"
+>
+  <span class="m-combobox-label m-row m-gap-s">
+    @if (displayedIcon()) {
+      <i class="bi bi-{{displayedIcon()}} m-combobox-label-icon" translate="no" aria-hidden="true"></i>
+    }
+    <span class="m-combobox-label-text" [class.m-text-tertiary]="displayedValue() == ''">
+      {{displayedValue() || placeholder()}}
+    </span>
+  </span>
+  <i class="bi bi-chevron-down m-combobox-label-arrow" translate="no" aria-hidden="true"></i>
+</div>
+
+<ng-template
+  [cdkConnectedOverlay]="{origin: combobox.element, usePopover: 'inline'}"
+  [cdkConnectedOverlayMinWidth]="menuMaxWidth() ?? combobox.element.getBoundingClientRect().width"
+  [cdkConnectedOverlayOpen]="popupExpanded()"
+  [cdkConnectedOverlayPositions]="[{
+    originX: menuOrigin(),
+    originY: menuPosition(),
+    overlayX: menuOrigin(),
+    overlayY: overlayY(),
+    offsetY: offsetY(),
+  }]"
+  [cdkConnectedOverlayScrollStrategy]="scrollStrategy"
+  (overlayOutsideClick)="close()"
+>
+  <ng-template ngComboboxPopup [combobox]="combobox">
+    <div
+      class="m-popup-container"
+      ngComboboxWidget
+      [style.max-height.px]="popupHeight()"
+      [style.max-width]="menuMaxWidth()"
+    >
+      <div class="m-column m-gap-s">
+        @if (multiSelect()) {
+          <!-- header -->
+          <div class="m-popup-header m-row m-gap-s m-between">
+            <p>{{`${options().length} proposition` | accord:options().length}}</p>
+            <div class="m-row m-gap-xs">
+              <button
+                class="m-ghost-button m-ico-button"
+                title="Tout sélectionner"
+                (click)="selectAll()"
+                type="button"
+              >
+                <i class="bi bi-check-all" aria-hidden="true"></i>
+              </button>
+              <button
+                class="m-ghost-button m-ico-button"
+                title="Tout désélectionner"
+                (click)="clearSelection()"
+                type="button"
+              >
+                <i class="bi bi-x-circle" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        }
+
+        <div
+          #listBox="ngListbox"
+          ngListbox
+          [multi]="multiSelect()"
+          focusMode="activedescendant"
+          [tabindex]="-1"
+          selectionMode="explicit"
+          [value]="selectedValues()"
+          (valueChange)="changeSelection($event)"
+          ngComboboxWidget
+          [activeDescendant]="listBox.activeDescendant()"
+          (keydown.escape)="close()"
+          (click)="!multiSelect() && close()"
+          (keydown.enter)="!multiSelect() && close()"
+          (keydown.space)="!multiSelect() && close()"
+          (keydown.control.a)="selectAll()"
+          (keydown.control.delete)="clearSelection()"
+          class="m-list-box m-column"
+        >
+          @for (option of options(); track option.value) {
+            <div
+              ngOption
+              [value]="option.value"
+              [label]="option.label"
+              class="m-option m-row m-gap-s m-between"
+            >
+              <div class="m-column m-grow">
+                <div class="m-row m-gap-s m-grow">
+                  <!-- Icon -->
+                  @if (option.icon) {
+                    <i class="bi bi-{{option.icon}} m-option-icon" translate="no" aria-hidden="true"></i>
+                  }
+
+                  <!-- label -->
+                  <span class="m-option-text">{{option.label}}</span>
+                </div>
+
+                @if (option.description) {
+                  <p
+                    class="m-small-text {{selectedValues().includes(option.value) ? 'm-text-primary' : 'm-text-secondary'}}"
+                  >
+                    {{option.description}}
+                  </p>
+                }
+              </div>
+
+              <!-- Check -->
+              <i class="bi bi-check-lg m-check-icon" translate="no" aria-hidden="true"></i>
+            </div>
+          } @empty {
+            <div>Aucune option disponible</div>
+          }
+        </div>
+      </div>
+    </div>
+  </ng-template>
+</ng-template>

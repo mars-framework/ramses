@@ -3,6 +3,7 @@ export { Breadcrumbs } from './lib/components/breadcrumbs/breadcrumbs';
 export { ToggleButton } from './lib/components/toggle-button/toggle-button';
 // Form - components
 export { FormToggle } from './lib/components/form/form-toggle/form-toggle';
+export { Select } from './lib/components/form/select/select/select';
 // Nav box - components
 export { SegmentedControl } from './lib/components/nav-box/segmented-control/segmented-control';
 export { Tabs } from './lib/components/nav-box/tabs/tabs';
@@ -11,5 +12,9 @@ export { VerticalTabs } from './lib/components/nav-box/vertical-tabs/vertical-ta
 // Directives
 export { Tooltip } from './lib/directives/tooltip';
 
+// Pipes
+export { AccordPipe } from './lib/pipes/accord-pipe';
+
 // Interfaces
 export * from './lib/types/interfaces';
+export type { ISelectOption } from './lib/components/form/select/select/select';
