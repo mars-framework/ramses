@@ -1,0 +1,63 @@
+@if (!isClosed()) {
+  <output
+    class="m-toast m-column m-gap-s"
+    [animate.enter]="enterAnim()"
+    [animate.leave]="exitAnim()"
+  >
+    <div class="m-toast-content m-column m-gap-xs" [class.m-equalizer]="!hasDelay()">
+      <div class="m-toast-header m-row m-gap-s m-between">
+        <p class="m-heading m-xs m-row m-gap-s">
+          @if (toastDatas().icon) {
+            <i class="bi bi-{{toastDatas().icon}} m-toast-icon" aria-hidden="true"></i>
+          }
+
+          {{toastDatas().title}}
+        </p>
+
+        <button
+          class="m-ghost-button m-ico-button m-critical"
+          title="Fermer cette notification"
+          (click)="close()"
+        >
+          <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      @if (toastDatas().message) {
+        <p class="m-text-secondary">{{toastDatas().message}}</p>
+      }
+
+      @if (toastDatas().buttons && toastDatas().buttons!.length > 0) {
+        <ul class="m-row m-gap-s m-wrap m-stretch m-toast-button-list">
+          @for (option of toastDatas().buttons; track option.code) {
+            <li>
+              <button
+                class="{{option.type === 'ghost' ? 'm-ghost-button' : 'm-button'}}"
+                [class.m-ico-button]="option.icoButton"
+                [class.m-secondary]="option.type === 'secondary'"
+                (click)="pressButton(option.code)"
+                [title]="option.icoButton ? option.text : ''"
+              >
+                @if (option.icon) {
+                  <i class="bi bi-{{option.icon}}" aria-hidden="true"></i>
+                }
+                @if (!option.icoButton) {
+                  {{option.text}}
+                }
+              </button>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+
+    @if (hasDelay()) {
+      <div
+        class="m-toast-progress-bar m-row"
+        aria-label="Encore affiché pendant {{remainingDelay()}} secondes"
+      >
+        <div class="m-toast-progress-bar-content" [style.width.%]="progress()"></div>
+      </div>
+    }
+  </output>
+}

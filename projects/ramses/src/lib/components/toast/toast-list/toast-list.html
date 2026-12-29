@@ -1,0 +1,18 @@
+<section
+  class="m-toast-list-fondation m-row"
+  [class.m-up]="['no', 'n', 'ne'].includes(toastPosition())"
+  [class.m-center]="['n', 'c', 's'].includes(toastPosition())"
+  [class.m-right]="['ne', 'e', 'se'].includes(toastPosition())"
+  [class.m-down]="['se', 's', 'so'].includes(toastPosition())"
+>
+  <div class="m-column m-gap-s" [class.m-reversed]="!['no', 'n', 'ne'].includes(toastPosition())">
+    @for (toast of toasts(); track toast.id) {
+      <m-toast
+        [toastDatas]="toast"
+        [position]="toastPosition()"
+        (buttonPressed)="toastButtonPressed.emit({toastId: toast.id ?? 0, buttonCode: $event})"
+      />
+    }
+  </div>
+</section>
+

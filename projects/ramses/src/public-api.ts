@@ -1,5 +1,6 @@
 // Components
 export { Breadcrumbs } from './lib/components/breadcrumbs/breadcrumbs';
+export { ToastList } from './lib/components/toast/toast-list/toast-list';
 export { ToggleButton } from './lib/components/toggle-button/toggle-button';
 // Form - components
 export { FormToggle } from './lib/components/form/form-toggle/form-toggle';
@@ -16,6 +17,16 @@ export { Tooltip } from './lib/directives/tooltip';
 // Pipes
 export { AccordPipe } from './lib/pipes/accord-pipe';
 
+// Services
+export { Toasts } from './lib/services/toasts';
+
 // Interfaces
 export * from './lib/types/interfaces';
 export type { ISelectOption } from './lib/components/form/select/select/select';
+export type {
+  IToast,
+  IToastButton,
+  TToastPosition,
+  TToastButtonType
+} from './lib/components/toast/toast/toast';
+export type { IToastButtonResponse } from './lib/components/toast/toast-list/toast-list';
