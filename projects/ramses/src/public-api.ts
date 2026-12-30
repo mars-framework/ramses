@@ -6,6 +6,9 @@ export { ToggleButton } from './lib/components/toggle-button/toggle-button';
 export { FormToggle } from './lib/components/form/form-toggle/form-toggle';
 export { Select } from './lib/components/form/select/select/select';
 export { SearchSelect } from './lib/components/form/select/search-select/search-select';
+// Modal - components
+export { ConfirmationContent } from './lib/components/modal/confirmation-content/confirmation-content';
+export { Popup } from './lib/components/modal/popup/popup';
 // Nav box - components
 export { SegmentedControl } from './lib/components/nav-box/segmented-control/segmented-control';
 export { Tabs } from './lib/components/nav-box/tabs/tabs';

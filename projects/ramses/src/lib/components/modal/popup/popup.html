@@ -1,0 +1,59 @@
+<section class="m-popup-fondation m-row m-center">
+  @if (isShown()) {
+    <div
+      class="m-shadow"
+      (click)="close()"
+      (keydown.enter)="close()"
+      animate.leave="m-anim-transparent"
+    ></div>
+
+    <dialog
+      class="m-popup m-column"
+      [style.min-width]="minWidth()"
+      [style.max-width]="maxWidth()"
+      animate.enter="m-anim-from-bottom"
+      animate.leave="m-anim-to-bottom"
+      [open]="isShown()"
+      aria-modal="true"
+      aria-labelledby="popup-title"
+      #dialog
+    >
+      <!-- Header -->
+      <div class="m-popup-header m-row m-gap-s m-between m-area m-accent">
+        <p id="popup-title">{{windowTitle()}}</p>
+        <!-- Boutons -->
+        <button
+          (click)="close()"
+          class="m-ghost-button m-ico-button"
+          title="Fermer la fenêtre"
+          aria-label="Fermer la fenêtre"
+          autofocus
+        >
+          <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Content -->
+      <div class="m-popup-content m-column m-gap-s">
+        <ng-content />
+      </div>
+    </dialog>
+  }
+</section>
+
+@if (isConfirmPopupShown()) {
+  <m-popup
+    [windowTitle]="confirmationPopupTitle()"
+    (windowClosed)="isConfirmPopupShown.set(false)"
+    [closeDemand]="closeConfirmPopupDemand()"
+    minWidth="30vw"
+  >
+    <ng-content select="confirmation-content" />
+    <div class="m-row m-gap-s m-right">
+      <button class="m-button" (click)="confirmClosing()">Confirmer</button>
+      <button class="m-ghost-button" (click)="closeConfirmPopupDemand.set(true)">
+        Annuler
+      </button>
+    </div>
+  </m-popup>
+}

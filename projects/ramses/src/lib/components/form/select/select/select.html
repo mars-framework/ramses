@@ -38,7 +38,7 @@
 >
   <ng-template ngComboboxPopup [combobox]="combobox">
     <div
-      class="m-popup-container"
+      class="m-list-box-container"
       ngComboboxWidget
       [style.max-height.px]="popupHeight()"
       [style.max-width]="menuMaxWidth()"
@@ -46,7 +46,7 @@
       <div class="m-column m-gap-s">
         @if (multiSelect()) {
           <!-- header -->
-          <div class="m-popup-header m-row m-gap-s m-between">
+          <div class="m-list-box-header m-row m-gap-s m-between">
             <p>{{`${options().length} proposition` | accord:options().length}}</p>
             <div class="m-row m-gap-xs">
               <button
