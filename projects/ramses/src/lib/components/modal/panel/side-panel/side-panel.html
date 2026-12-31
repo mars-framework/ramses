@@ -1,0 +1,63 @@
+<section
+  class="m-popup-fondation m-row m-stretch m-{{alignment()}}"
+  [class.m-alone]="disableOverlay()"
+>
+  @if (isShown()) {
+    @if (!disableOverlay()) {
+      <div
+        class="m-shadow"
+        (click)="close()"
+        (keydown.enter)="close()"
+        animate.enter="m-anim-show"
+        animate.leave="m-anim-transparent"
+      ></div>
+    }
+
+    <dialog
+      class="m-panel m-column"
+      [style.--size]="size()"
+      [open]="isShown()"
+      aria-modal="true"
+      aria-labelledby="panel-title"
+      [animate.enter]="openAnimationName()"
+      [animate.leave]="closeAnimationName()"
+    >
+      <!-- Header -->
+      <ng-content select="panel-header">
+        <div class="m-panel-header m-row m-gap-s m-between m-area m-accent">
+          <p id="panel-title">{{windowTitle()}}</p>
+
+          <button
+            (click)="close()"
+            class="m-ghost-button m-ico-button"
+            title="Fermer la fenêtre"
+          >
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+          </button>
+        </div>
+      </ng-content>
+
+      <!-- Content -->
+      <div class="m-panel-content m-column m-gap-s">
+        <ng-content />
+      </div>
+    </dialog>
+  }
+</section>
+
+@if (isConfirmPopupShown()) {
+  <m-popup
+    [windowTitle]="confirmationPopupTitle()"
+    (windowClosed)="isConfirmPopupShown.set(false)"
+    [closeDemand]="closeConfirmPopupDemand()"
+    minWidth="30vw"
+  >
+    <ng-content select="confirmation-content" />
+    <div class="m-row m-gap-s m-right">
+      <button class="m-button" (click)="confirmClosing()">Confirmer</button>
+      <button class="m-ghost-button" (click)="closeConfirmPopupDemand.set(true)">
+        Annuler
+      </button>
+    </div>
+  </m-popup>
+}

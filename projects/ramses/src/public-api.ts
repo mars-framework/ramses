@@ -8,7 +8,9 @@ export { Select } from './lib/components/form/select/select/select';
 export { SearchSelect } from './lib/components/form/select/search-select/search-select';
 // Modal - components
 export { ConfirmationContent } from './lib/components/modal/confirmation-content/confirmation-content';
+export { PanelHeader } from './lib/components/modal/panel/panel-header/panel-header';
 export { Popup } from './lib/components/modal/popup/popup';
+export { SidePanel } from './lib/components/modal/panel/side-panel/side-panel';
 // Nav box - components
 export { SegmentedControl } from './lib/components/nav-box/segmented-control/segmented-control';
 export { Tabs } from './lib/components/nav-box/tabs/tabs';
@@ -26,6 +28,7 @@ export { Toasts } from './lib/services/toasts';
 // Interfaces
 export * from './lib/types/interfaces';
 export type { ISelectOption } from './lib/components/form/select/select/select';
+export type { TSidePanelAlignment } from './lib/components/modal/panel/side-panel/side-panel';
 export type {
   IToast,
   IToastButton,

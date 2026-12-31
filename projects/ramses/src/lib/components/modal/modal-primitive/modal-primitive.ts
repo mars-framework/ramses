@@ -19,7 +19,7 @@ export class ModalPrimitive {
   windowClosed = output();
 
   // Internal work
-  isShown = linkedSignal<boolean>(() => !this.closeDemand());
+  isShown = signal<boolean>(true);
   isShownDebounced = debounced(this.isShown, 300);
 
   isConfirmPopupShown = signal<boolean>(false);
@@ -30,6 +30,9 @@ export class ModalPrimitive {
     effect((): void => {
       if (!this.isShownDebounced.value()) {
         this.windowClosed.emit();
+      }
+      if (this.closeDemand()) {
+        this.close();
       }
     });
   }
