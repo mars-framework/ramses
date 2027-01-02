@@ -18,6 +18,7 @@ export { Tabs } from './lib/components/nav-box/tabs/tabs';
 export { VerticalTabs } from './lib/components/nav-box/vertical-tabs/vertical-tabs';
 
 // Directives
+export { Deletable } from './lib/directives/deletable';
 export { Tooltip } from './lib/directives/tooltip';
 
 // Pipes
