@@ -1,0 +1,54 @@
+<div
+  ngMenuTrigger
+  #origin
+  #trigger="ngMenuTrigger"
+  [menu]="menu()"
+  [disabled]="disable()"
+>
+  <ng-content />
+</div>
+
+<ng-template
+  [cdkConnectedOverlayOpen]="trigger.expanded()"
+  [cdkConnectedOverlay]="{origin, usePopover: 'inline'}"
+  [cdkConnectedOverlayPositions]="[
+    {
+      originX: originX(),
+      originY: originY(),
+      overlayX: overlayX(),
+      overlayY: overlayY(),
+      offsetX: offsetX(),
+      offsetY: offsetY(),
+    },
+  ]"
+  [cdkConnectedOverlayMinWidth]="trigger.element.getBoundingClientRect().width - 4"
+  cdkAttachPopoverAsChild
+>
+  <div ngMenu class="m-list-box-container" #menu="ngMenu">
+    <ng-template ngMenuContent>
+      <div class="m-list-box m-column">
+        @for (item of menuItems(); track $index) {
+          @if (item == 'separator') {
+            <hr class="m-separator" />
+          } @else {
+            <div
+              ngMenuItem
+              [value]="item.code"
+              class="m-option m-row m-gap-s"
+              [class.m-critical]="item.critical"
+              (click)="selectedItem.emit(item.code)"
+              (keydown.enter)="selectedItem.emit(item.code)"
+            >
+              @if (item.icon) {
+                <i class="bi bi-{{item.icon}} m-option-icon" aria-hidden="true"></i>
+              }
+              <span>{{item.label}}</span>
+            </div>
+          }
+        } @empty {
+          <p>Aucune option disponible</p>
+        }
+      </div>
+    </ng-template>
+  </div>
+</ng-template>

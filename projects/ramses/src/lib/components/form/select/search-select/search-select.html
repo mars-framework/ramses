@@ -114,7 +114,7 @@
           (keydown.space)="!multiSelect() && close()"
           (keydown.control.a)="selectAll()"
           (keydown.control.delete)="clearSelection()"
-          class="m-list-box m-column"
+          class="m-list-box m-without-padding-top m-column"
         >
           @for (option of filteredOptions(); track option.value) {
             <div

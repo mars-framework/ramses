@@ -4,3 +4,10 @@ export interface IPage {
   icon?: string;
   disabled?: boolean;
 }
+
+export interface IMenuItem {
+  code: string;
+  label: string;
+  icon?: string;
+  critical?: boolean;
+}

@@ -1,5 +1,6 @@
 // Components
 export { Breadcrumbs } from './lib/components/breadcrumbs/breadcrumbs';
+export { MenuDropdown } from './lib/components/menu-dropdown/menu-dropdown';
 export { ToastList } from './lib/components/toast/toast-list/toast-list';
 export { ToggleButton } from './lib/components/toggle-button/toggle-button';
 // Form - components
@@ -27,6 +28,8 @@ export { Toasts } from './lib/services/toasts';
 
 // Interfaces
 export * from './lib/types/interfaces';
+export * from './lib/types/types';
+export type { TDropdownContent } from './lib/components/menu-dropdown/menu-dropdown';
 export type { ISelectOption } from './lib/components/form/select/select/select';
 export type { TSidePanelAlignment } from './lib/components/modal/panel/side-panel/side-panel';
 export type {
