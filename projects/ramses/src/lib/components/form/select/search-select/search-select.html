@@ -12,10 +12,13 @@
   [class.m-ghost-button]="buttonTheme() == 'ghost-button'"
   [class.m-stretch]="buttonTheme() == 'ghost-button'"
 >
-  <div class="m-row m-gap-s m-between m-grow">
+  <div
+    class="m-row m-gap-s m-between m-grow m-combobox-container"
+    [style.padding-left.rem]="displayedIcon() ? 1 : 0"
+  >
     <div class="m-row m-gap-xs m-grow">
       @if (displayedIcon()) {
-        <i class="bi bi-{{displayedIcon()}} m-combobox-label-icon m-spaced" translate="no" aria-hidden="true"></i>
+        <i class="bi bi-{{displayedIcon()}} m-combobox-label-icon" aria-hidden="true"></i>
       }
       <input
         class="m-select-comp-input m-common-text m-grow"
@@ -31,11 +34,7 @@
         [class.m-reduce-padding-bottom]="isLoading()"
       />
     </div>
-    <i
-      class="bi bi-chevron-down m-combobox-label-arrow m-with-padding"
-      translate="no"
-      aria-hidden="true"
-    ></i>
+    <i class="bi bi-chevron-down m-combobox-label-arrow" aria-hidden="true"></i>
   </div>
 
   @if (isLoading()) {
